@@ -35,7 +35,7 @@
     if (!v) return '';
     var chapters = (v.chapters || []).map(function (c) { return '<button type="button" class="chap" data-seek="' + c.start + '">' + c.label + '</button>'; }).join('');
     var tr = (v.transcript || []).map(function (t) { return '<p>' + t + '</p>'; }).join('');
-    var rev = id === 'lead-welcome' ? '?v=sme8' : id === 'lead-breaks' ? '?v=sme5' : id === 'lead-payroll' ? '?v=sme4' : id === 'lead-playbook' ? '?v=sme2' : id === 'lead-rates' ? '?v=sme1' : (id === 'welcome' || id === 'breaks') ? '?v=emp1' : '';
+    var rev = id === 'lead-welcome' ? '?v=us1' : id === 'lead-breaks' ? '?v=sme5' : id === 'lead-payroll' ? '?v=sme4' : id === 'lead-playbook' ? '?v=us1' : id === 'lead-rates' ? '?v=us1' : (id === 'welcome' || id === 'who' || id === 'rates') ? '?v=us1' : id === 'breaks' ? '?v=emp1' : '';
     /* A video that carries its cues in videos.js gets them from app.js as a text
        track, with a Captions button under the player. Reading the .vtt from disk is
        blocked by browsers, so the <track> file is only the fallback for a video
@@ -191,7 +191,7 @@
           sec('l4-q', 'B', 'Quick Check', '',
             quiz('l4', 'Quick check'));
       },
-      data: { pillars: ['Ensures Cisco meets labor laws and compensates employees fairly.', 'Accurate time tracking ensures employees receive appropriate overtime compensation.', 'Cisco supports employees in prioritizing their health and well-being through reasonable work schedules and regular breaks. Meeting this commitment requires that employees and leaders have regular conversations about work schedules and expectations.'] }
+      data: { pillars: ['Ensures Cisco meets federal and applicable state law and compensates employees fairly.', 'Accurate time tracking ensures employees receive appropriate overtime compensation.', 'Cisco supports employees in prioritizing their health and well-being through reasonable work schedules and regular breaks. Meeting this commitment requires that employees and leaders have regular conversations about work schedules and expectations.'] }
     },
     /* ------------------------------------------------------------------ 5 */
     {
@@ -205,7 +205,7 @@
             sec('l5-a', 'A', 'Timecard', '',
               video('lead-timecard', 'Watch: How an employee timecard works') +
               callout('info tint', 'info', '<p><strong>Time off and hours worked.</strong> If an employee books time off after the timecard was auto-populated, they must delete the conflicting “Hours Worked” entries to prevent overlap and overpayment. Combined daily recorded time cannot exceed the scheduled daily hours. The standard is 8.</p>') +
-              links([[URL_KB, 'How to enter time in Workday - US and Canada', 'Step-by-step instructions']])) +
+              links([[URL_KB, 'How to enter time in Workday - U.S. and Canada', 'Step-by-step instructions']])) +
             sec('l5-b', 'B', 'Meal and Rest Breaks', '',
               video('lead-breaks', 'Watch: Meal and rest breaks') +
               callout('info tint', 'info', '<p>During a meal period the employee must be completely relieved of duty and allowed to leave the premises. Otherwise that time is hours worked. A rest break cannot be skipped, banked, or saved for future use.</p>') +
@@ -215,7 +215,7 @@
               video('lead-rates', 'Watch: 8, 40, and your approval') +
               callout('warn', 'alert', '<p><strong>No time to ask first?</strong> If unusual or unforeseen circumstances stop an employee getting your approval, they report the overtime in Workday immediately and email you as soon as possible.</p>') +
               walk('how-record-overtime.mp4', 'Watch: How an employee records overtime') +
-              links([[URL_POL, 'Time Tracking Policy for US Non-Exempt Employees', 'Additional overtime scenarios'], [URL_HOL, 'Cisco-observed US holidays', 'Hours worked on these days are overtime']]));
+              links([[URL_POL, 'Time Tracking Policy for U.S. Non-Exempt Employees', 'Additional overtime scenarios'], [URL_HOL, 'Cisco-observed U.S. holidays', 'Hours worked on these days are overtime']]));
         }
         return jump([['l5-a', 'Timecard'], ['l5-b', 'Meal and Rest Breaks'], ['l5-c', 'Overtime'], ['l5-d', 'On-Call'], ['l5-q', 'Quick Check']]) +
           sec('l5-a', 'A', 'Timecard', '',
@@ -225,7 +225,7 @@
               { file: 'how-view-timecard.mp4', title: 'Video 01: How do I view my timecard?' },
               { file: 'how-update-timecard.mp4', title: 'Video 02: How do I update my timecard?' }
             ], 'watch') +
-            links([[URL_KB, 'How to enter time in Workday - US and Canada', 'Step-by-step instructions']])) +
+            links([[URL_KB, 'How to enter time in Workday - U.S. and Canada', 'Step-by-step instructions']])) +
           sec('l5-b', 'B', 'Meal and Rest Breaks', '',
             video('breaks', 'Watch: Breaks that count') +
             callout('info tint', 'info', '<p>During a meal period the employee must be completely relieved of duty and allowed to leave the premises. Otherwise that time is hours worked. A rest break cannot be skipped, banked, or saved for future use.</p>') +
@@ -254,7 +254,7 @@
               ? '<p><strong>No time to ask first?</strong> If unusual or unforeseen circumstances stop an employee getting your approval, they report the overtime in Workday immediately and email you as soon as possible.</p>'
               : '<p><strong>No time to ask first?</strong> If unusual or unforeseen circumstances stop you getting pre-approval, report the overtime in Workday immediately and email your leader as soon as possible. Unexpected overtime is a prompt to talk it through with your leader.</p>') +
             walk('how-record-overtime.mp4', 'Watch: How do I record overtime?') +
-            links([[URL_POL, 'Time Tracking Policy for US Non-Exempt Employees', 'Additional overtime scenarios'], [URL_HOL, 'Cisco-observed US holidays', 'Hours worked on these days are overtime']])) +
+            links([[URL_POL, 'Time Tracking Policy for U.S. Non-Exempt Employees', 'Additional overtime scenarios'], [URL_HOL, 'Cisco-observed U.S. holidays', 'Hours worked on these days are overtime']])) +
           sec('l5-d', 'D', 'On-Call', '',
             walks('l5-oncall', [
               { file: 'how-oncall-eligible.mp4', title: 'Video 01: How do I identify if I am on-call eligible?' },
@@ -286,7 +286,7 @@
             video('payroll', 'Watch: One payroll week') +
             '<div class="band rv"><div class="explorer" data-explorer><h3>Explore the Week</h3>' + how('pointer', 'Click', 'any colored moment in the week to see what happens and who owns it.') + '<div class="days" data-days></div><div class="ev-detail" data-ev-detail aria-live="polite"></div><div class="legend"><span><i class="lg-emp"></i>Employee</span><span><i class="lg-lead"></i>Leader</span><span><i class="lg-caut"></i>Caution</span></div></div></div>' +
             walk('how-submit-timecard.mp4', 'Watch: How do I submit my timecard?') +
-            links([[URL_CAL, 'US Payroll Calendar', 'Submission, approval and payroll deadlines']])) +
+            links([[URL_CAL, 'U.S. Payroll Calendar', 'Submission, approval and payroll deadlines']])) +
           sec('l6-q', 'D', 'Quick Check', '',
             quiz('l6', 'Quick check'));
       },
@@ -324,7 +324,7 @@
           sec('l7-oncall', 'D', 'On-call double entry', '',
             facts(
               'Both “On Call Hours Worked” and “On Call Standby” are recorded for the same week.',
-              'The US On-Call Addendum does not permit both of these entries in the same week.',
+              'The U.S. On-Call Addendum does not permit both of these entries in the same week.',
               'Review the entries and correct the timecard so only the appropriate on-call status is recorded.'
             ) + shot('alert-oncall-double-entry.jpg?v=2', 'Workday alert: on-call double entry')) +
           sec('l7-missing', 'E', 'Missing time entries (Part-Time Employees and Interns Only)', '',
@@ -357,7 +357,7 @@
               { file: 'how-approve-timecard.mp4', title: 'Video 01: How do leaders approve a timecard?' },
               { file: 'how-bulk-approve.mp4', title: 'Video 02: How do leaders bulk approve time in Workday?', note: callout('info tint', 'info', '<p>You can also type <strong>Review Time</strong> in the <strong>Search</strong> box at the top of the window to navigate to the <strong>Review Time</strong> window.</p>') }
             ]) +
-            links([[URL_KB, 'How to enter time in Workday - US and Canada', 'See the Manager content']]));
+            links([[URL_KB, 'How to enter time in Workday - U.S. and Canada', 'See the Manager content']]));
       }
     },
     /* ------------------------------------------------------------------ 9 */
@@ -370,9 +370,9 @@
         var row = function (when, task, act) { return '<tr><td>' + task + '</td><td><span class="when">' + when + '</span></td><td>' + act + '</td></tr>'; };
         return sec('l9-hub', '', '', '',
           '<div class="res-grid"><div class="card rv"><h3>' + ico('c1', 'file') + 'Policies</h3>' +
-          links([[URL_POL, 'US Policy', 'Time Tracking Policy for US Non-Exempt Employees.'], [URL_GSP, 'Global Policy', 'Global supplemental pay policy and country-specific addenda.'], [URL_ADD, 'US On-Call Addendum', 'Specific rules for on-call eligibility and reporting.']]) +
+          links([[URL_POL, 'U.S. Policy', 'Time Tracking Policy for U.S. Non-Exempt Employees.'], [URL_GSP, 'Global Policy', 'Global supplemental pay policy and country-specific addenda.'], [URL_ADD, 'U.S. On-Call Addendum', 'Specific rules for on-call eligibility and reporting.']]) +
           '</div><div class="card rv"><h3>' + ico('c2', 'users') + 'Support &amp; Enablement</h3>' +
-          links([[URL_TT, 'Time Tracking Home Page', 'Primary support page for time tracking resources.'], [URL_CAL, 'US Payroll Calendar & Deadlines', 'Official payroll cutoff and payment dates.'], [URL_HOL, 'Cisco Observed Holidays & Days for Me - USA, Canada, and LATAM', 'Official list of observed US holidays.']].concat(lead ? [[URL_RESTFORM, 'Notice of Involuntarily Missed Rest Break Form', 'Employees give this form to you for review, approval, and signature.']] : [], [[URL_RESTREPORT, 'Reporting an involuntarily missed rest break - Non-exempt - US', lead ? 'How a missed rest break is reported.' : 'Step-by-step instructions for reporting a missed rest break.'], [URL_ONCALL, 'How to enter on-call and standby time in Workday – Global', lead ? 'Manager section for eligibility, and how employees record on-call hours.' : 'Use this article for more information on how to record on-call hours.'], [URL_DELEGATE, 'How to add delegate in Workday', 'Process for assigning an approval delegate.'], [URL_HELP, 'People Support (Help Zone)', 'Open a case if you have questions or status change inquiries.']])) +
+          links([[URL_TT, 'Time Tracking Home Page', 'Primary support page for time tracking resources.'], [URL_CAL, 'U.S. Payroll Calendar & Deadlines', 'Official payroll cutoff and payment dates.'], [URL_HOL, 'Cisco Observed Holidays & Days for Me - USA, Canada, and LATAM', 'Official list of observed U.S. holidays.']].concat(lead ? [[URL_RESTFORM, 'Notice of Involuntarily Missed Rest Break Form', 'Employees give this form to you for review, approval, and signature.']] : [], [[URL_RESTREPORT, 'Reporting an involuntarily missed rest break - Non-exempt - U.S.', lead ? 'How a missed rest break is reported.' : 'Step-by-step instructions for reporting a missed rest break.'], [URL_ONCALL, 'How to enter on-call and standby time in Workday – Global', lead ? 'Manager section for eligibility, and how employees record on-call hours.' : 'Use this article for more information on how to record on-call hours.'], [URL_DELEGATE, 'How to add delegate in Workday', 'Process for assigning an approval delegate.'], [URL_HELP, 'People Support (Help Zone)', 'Open a case if you have questions or status change inquiries.']])) +
           '</div><div class="card rv"><h3>' + ico('c3', 'file') + 'Time Card Actions &amp; Deadlines</h3>' +
           '<div class="sheet-wrap"><p>Timecard actions and deadlines for the bi-weekly cycle.</p>' +
           '<table class="sheet"><thead><tr><th>Task</th><th>When</th><th>Action</th></tr></thead><tbody>' +
@@ -383,7 +383,7 @@
           row('Sunday 2:30 PM PT', 'Sunday re-submission', 'Final deadline for employees to edit Friday or weekend hours.') +
           row('Sunday 6:30 PM PT', 'Final leader approval', 'Final deadline for leader review and approval before auto-processing.') +
           '</tbody></table></div><p class="sheet-actions"><button type="button" class="btn" data-job-aid>' + ic('file') + ' Download Time Card Actions &amp; Deadlines (PDF)</button></p></div><div class="card rv"><h3>' + ico('c4', 'laptop') + 'Time Tracking Tool</h3>' +
-          links([[URL_KB, 'How to enter time in Workday - US and Canada', 'Step-by-step instructions for editing, deleting, and adding time blocks.'], [URL_WD, 'Workday', 'The official system of record for all time tracking and payroll.']]) +
+          links([[URL_KB, 'How to enter time in Workday - U.S. and Canada', 'Step-by-step instructions for editing, deleting, and adding time blocks.'], [URL_WD, 'Workday', 'The official system of record for all time tracking and payroll.']]) +
           '</div></div>');
       }
     },
@@ -403,8 +403,8 @@
       goalsLead: ['Confirm your responsibility to review timecards for accuracy and compliance'],
       html: function (role) {
         var text = role === 'lead'
-          ? 'I acknowledge that I have completed the training for leaders of US non-exempt employees. I understand my responsibility to review timecards and ensure that they accurately reflect my employees’ actual work hours to maintain compliance with Cisco policy and US FLSA requirements.'
-          : 'I acknowledge that I have completed the US Non-Exempt Employee Training. I understand my status as a non-exempt employee and my responsibility to accurately track and submit all hours worked in Workday in accordance with Cisco policy and US labor laws.';
+          ? 'I acknowledge that I have completed the training for leaders of U.S. non-exempt employees. I understand my responsibility to review timecards and ensure that they accurately reflect my employees’ actual work hours to maintain compliance with Cisco policy and federal and applicable state law.'
+          : 'I acknowledge that I have completed the U.S. Non-Exempt Employee Training. I understand my status as a non-exempt employee and my responsibility to accurately track and submit all hours worked in Workday in accordance with Cisco policy and federal and applicable state law.';
         return sec('l11-ack', '', 'Acknowledgement', 'Confirm your understanding',
           callout('warn', 'alert', '<p><strong>Pending Legal approval.</strong> The statement below is the suggested SME wording and is not final legal language.</p>') +
           '<form class="ack" data-ack action="#" novalidate>' +
@@ -425,7 +425,7 @@
     ],
     l4: [
       { q: 'How does consistent time tracking support Cisco’s legal and fair compensation commitments?', opts: [
-        O('It ensures Cisco remains compliant with labor laws, accurately calculates overtime pay, and supports employees’ well-being.', 1, 'Correct. Accurate records keep Cisco compliant with labor laws, make sure overtime is paid correctly, and support employee well-being.'),
+        O('It ensures Cisco remains compliant with federal and applicable state law, accurately calculates overtime pay, and supports employees’ well-being.', 1, 'Correct. Accurate records keep Cisco compliant with federal and applicable state law, make sure overtime is paid correctly, and support employee well-being.'),
         O('It allows for detailed project budgeting and departmental expense tracking for the fiscal year.', 0, 'Time tracking is not a budgeting tool. It records the hours you work so you are paid correctly and Cisco stays compliant.'),
         O('It is a suggested practice that helps employees keep a personal record of their own hours for better time management.', 0, 'It is not optional. The Fair Labor Standards Act requires Cisco to track all hours worked by non-exempt employees.')] }
     ],
@@ -457,7 +457,7 @@
         O('By submitting a missed break form to your leader.', 0, 'A missed meal break is not reported on a form. Record your hours worked on your timecard.'),
         O('By entering your total hours worked consecutively on your timecard without a meal break gap.', 1, 'Correct. Workday then generates the meal break payment in your next paycheck.')] },
       { q: 'When are overtime hours paid at 1.5 times your regular rate?', opts: [
-        O('For hours worked over 8 in a day or 40 in a week.', 1, 'Correct. Overtime also applies on Cisco-observed US holidays, and double time applies over 12 hours in a day.'),
+        O('For hours worked over 8 in a day or 40 in a week.', 1, 'Correct. Overtime also applies on Cisco-observed U.S. holidays, and double time applies over 12 hours in a day.'),
         O('Only for hours worked on weekends.', 0, 'Overtime is not limited to weekends. It is triggered by hours over 8 a day or 40 a week.'),
         O('Only if your manager approves it 48 hours in advance.', 0, 'Pre-approval is required before you work overtime, but there is no 48-hour rule, and every overtime hour must be recorded either way.')] }
     ],
@@ -471,7 +471,7 @@
         O('By sending you the “Notice of Involuntarily Missed Rest Break” form.', 0, 'That form is for missed REST breaks. Missed meal breaks are reported on the timecard.'),
         O('By entering the hours worked consecutively on the timecard, with no meal-break gap.', 1, 'Correct. Workday then generates the meal break payment on the next paycheck.')] },
       { q: 'When are an employee’s overtime hours paid at 1.5 times the regular rate?', opts: [
-        O('For hours worked over 8 in a day or 40 in a week.', 1, 'Correct. Overtime also applies on Cisco-observed US holidays, and double time applies over 12 hours in a day. Employees need your approval before they start.'),
+        O('For hours worked over 8 in a day or 40 in a week.', 1, 'Correct. Overtime also applies on Cisco-observed U.S. holidays, and double time applies over 12 hours in a day. Employees need your approval before they start.'),
         O('Only for hours worked on weekends.', 0, 'Overtime is not limited to weekends. It is triggered by hours over 8 a day or 40 a week.'),
         O('Only if you approve it 48 hours in advance.', 0, 'Your approval is required before the employee works overtime, but there is no 48-hour rule, and every overtime hour must be recorded either way.')] }
     ],
