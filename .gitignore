@@ -3,4 +3,5 @@ _archive/
 *.xlsx
 ~$*
 version-5/CHANGES.md
+version-6/CHANGES.md
 *.zip
