@@ -30,8 +30,17 @@ Combined daily recorded time cannot exceed the scheduled day.
 00:00:46.018 --> 00:00:47.633
 The standard is 8 hours.
 
-00:00:48.983 --> 00:00:51.822
+00:00:49.023 --> 00:00:55.303
+Cisco's on-call program is designed to support critical business operations outside of standard working hours,
+
+00:00:55.748 --> 00:00:58.998
+and employees must be made eligible in Workday to participate,
+
+00:00:59.458 --> 00:01:06.275
+with all on-call hours worked and standby hours tracked directly in Workday for accurate compensation.
+
+00:01:06.275 --> 00:01:09.114
 You manage on-call eligibility in Workday.
 
-00:00:51.822 --> 00:00:58.242
+00:01:09.114 --> 00:01:15.534
 Once an employee is eligible, they record on-call time in the on-call sections of the timecard.

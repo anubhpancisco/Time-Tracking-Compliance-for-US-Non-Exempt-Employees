@@ -689,7 +689,39 @@
     v.addEventListener('ended', noteWatch);
     bindCaptions(el, v, el.dataset.video);
     bindSpeed(el, v);
-    function seek(t) { v.currentTime = t; v.play(); }
+    /* A server that ignores byte-range requests (python -m http.server, some LMS
+       hosts) leaves the video seekable only at 0, so a jump would restart it. The
+       whole file is then fetched once and played from memory, where every time is
+       seekable. If that fetch fails, the jump is tried as before. */
+    var waiting = null;
+    function canSeek(t) {
+      var s = v.seekable;
+      for (var i = 0; i < s.length; i++) if (t >= s.start(i) && t <= s.end(i)) return true;
+      return false;
+    }
+    function jump(t) { v.currentTime = t; v.play(); }
+    function playFromMemory(t) {
+      if (waiting) { waiting.t = t; return; }
+      waiting = { t: t };
+      function release() { var w = waiting; waiting = null; jump(w.t); }
+      fetch(v.currentSrc).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.blob();
+      }).then(function (blob) {
+        v.addEventListener('loadedmetadata', release, { once: true });
+        v.src = URL.createObjectURL(blob);
+      }).catch(release);
+    }
+    function seek(t) {
+      if (waiting) { waiting.t = t; return; }
+      if (v.readyState < 1) {
+        v.addEventListener('loadedmetadata', function () { seek(t); }, { once: true });
+        if (v.preload === 'none') { v.preload = 'metadata'; v.load(); }
+        return;
+      }
+      if (canSeek(t) || !window.fetch || /^blob:/.test(v.currentSrc)) jump(t);
+      else playFromMemory(t);
+    }
     el.addEventListener('click', function (e) {
       var b = e.target.closest('[data-seek]'); if (!b) return;
       seek(parseFloat(b.dataset.seek));

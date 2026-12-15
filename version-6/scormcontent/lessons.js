@@ -59,7 +59,7 @@
     var v = (window.VIDEOS || {})[id];
     if (!v) return '';
     var tr = (v.transcript || []).map(function (t) { return '<p>' + t + '</p>'; }).join('');
-    var rev = id === 'lead-welcome' ? '?v=us1' : id === 'lead-breaks' ? '?v=sme5' : id === 'lead-payroll' ? '?v=tc1' : id === 'lead-playbook' ? '?v=us1' : id === 'lead-rates' ? '?v=us1' : id === 'welcome' ? '?v=fed2' : (id === 'who' || id === 'rates') ? '?v=us1' : id === 'breaks' ? '?v=emp1' : '';
+    var rev = id === 'lead-timecard' ? '?v=oc1' : id === 'lead-welcome' ? '?v=us1' : id === 'lead-breaks' ? '?v=sme5' : id === 'lead-payroll' ? '?v=tc1' : id === 'lead-playbook' ? '?v=us1' : id === 'lead-rates' ? '?v=us1' : id === 'welcome' ? '?v=fed2' : id === 'who' ? '?v=us1' : id === 'rates' ? '?v=ldr2' : id === 'breaks' ? '?v=emp1' : '';
     /* A video that carries its cues in videos.js gets them from app.js as a text
        track, with a Captions button under the player. Reading the .vtt from disk is
        blocked by browsers, so the <track> file is only the fallback for a video
@@ -166,15 +166,19 @@
     /* ------------------------------------------------------------------ 1 */
     {
       title: 'Introduction & Purpose', titleLead: 'Introduction & Purpose', short: 'What & why', mins: 2, minsLead: 1, roles: ['emp', 'lead'], hero: 'stock-image-3.jpg',
-      goals: ['Define time tracking in one sentence', 'Know why Cisco requires it'],
-      goalsLead: ['See what this leader path covers', 'Know your role in reviewing your team’s timecards'],
+      goals: ['Explain the difference between exempt and non-exempt job classification', 'Define time tracking in one sentence', 'Know why Cisco requires it'],
+      goalsLead: ['Explain the difference between exempt and non-exempt job classification', 'See what this leader path covers', 'Know your role in reviewing your team’s timecards'],
       html: function (role) {
-        if (role === 'lead') {
-          return sec('l1-watch', '', 'Overview', '',
-            video('lead-welcome', 'Watch: Overview'));
-        }
-        return sec('l1-watch', '', 'Overview', '',
-          video('welcome', 'Watch: Overview'));
+        var ico = function (cls, name) { return '<span class="ico ' + cls + '" style="margin:0;width:44px;height:44px">' + ic(name) + '</span>'; };
+        var classification = sec('l1-class', '', 'Job Classification', 'What is Non-Exempt?',
+            '<p class="rv">In the United States, the Fair Labor Standards Act (FLSA), as well as some state-specific legislation, establishes minimum wage, overtime pay, and record-keeping standards affecting employees in specific job types in the private sector and in federal, state, and local governments.</p>' +
+            '<p class="rv">Employers, including Cisco, are required to classify all U.S. jobs as either <strong>exempt</strong> from the requirements of the FLSA or <strong>non-exempt</strong> (covered by FLSA) based on a combination of wages and job responsibilities.</p>' +
+            '<div class="compare rv">' +
+            '<div><div class="hd">' + ico('c2', 'clock') + 'Non-Exempt</div><ul><li>Paid per hour</li><li>Eligible for overtime pay</li></ul></div>' +
+            '<div><div class="hd">' + ico('c1', 'calendar') + 'Exempt</div><ul><li>Paid an annual salary</li><li>Not eligible for overtime pay</li></ul></div>' +
+            '</div>');
+        return classification + sec('l1-watch', '', 'Overview', '',
+          video(role === 'lead' ? 'lead-welcome' : 'welcome', 'Watch: Overview'));
       }
     },
     /* ------------------------------------------------------------------ 2 */
@@ -230,6 +234,7 @@
             sec('l5-a', 'A', 'Timecard', '',
               video('lead-timecard', 'Watch: How an employee timecard works') +
               callout('info tint', 'info', '<p><strong>Time off and hours worked.</strong> If an employee enters time off after the timecard was auto-populated, they must delete the conflicting “Hours Worked” entries to prevent overlap and incorrect pay. Combined daily recorded time cannot exceed the scheduled daily hours (typically 8 hours) on days where time off is recorded.</p>') +
+              callout('info tint', 'info', '<p><strong>Cisco’s On-Call Program.</strong> This program is designed to support critical business operations outside of standard working hours, and employees must be made eligible in Workday to participate, with all on-call hours worked and standby hours tracked directly in Workday for accurate compensation.</p>') +
               links([[URL_KB, 'How to enter time in Workday - U.S. and Canada', 'Step-by-step instructions']])) +
             sec('l5-b', 'B', 'Meal and Rest Breaks', '',
               video('lead-breaks', 'Watch: Meal and rest breaks') +
