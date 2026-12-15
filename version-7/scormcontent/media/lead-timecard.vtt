@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:01.450 --> 00:00:07.341
+Full-time employees see a timecard that fills itself every Monday from their standard schedule.
+
+00:00:07.341 --> 00:00:12.117
+If the hours differ, they edit the blocks that are wrong, or add extra hours.
+
+00:00:13.467 --> 00:00:17.371
+Interns and part-time employees start with an empty timecard.
+
+00:00:17.371 --> 00:00:20.827
+They create their own time blocks for each pay period.
+
+00:00:22.177 --> 00:00:24.599
+Employees submit when the hours match.
+
+00:00:24.599 --> 00:00:29.571
+If they worked overtime or the schedule changed, they edit before they submit.
+
+00:00:29.571 --> 00:00:32.886
+Later adjustments are allowed for up to ninety days.
+
+00:00:34.236 --> 00:00:41.316
+If an employee books time off after the week was auto-populated, they delete the conflicting Hours Worked entries.
+
+00:00:41.316 --> 00:00:46.476
+Combined hours worked and time off cannot exceed the scheduled daily hours.
+
+00:00:46.476 --> 00:00:48.166
+The standard is 8 hours.
+
+00:00:49.690 --> 00:00:55.970
+Cisco's on-call program is designed to support critical business operations outside of standard working hours,
+
+00:00:56.415 --> 00:00:59.665
+and employees must be made eligible in Workday to participate,
+
+00:01:00.125 --> 00:01:06.942
+with all on-call hours worked and standby hours tracked directly in Workday for accurate compensation.
+
+00:01:06.942 --> 00:01:09.781
+You manage on-call eligibility in Workday.
+
+00:01:09.781 --> 00:01:16.201
+Once an employee is eligible, they record on-call time in the on-call sections of the timecard.

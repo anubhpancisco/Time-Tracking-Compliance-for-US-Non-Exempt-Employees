@@ -4,4 +4,8 @@ _archive/
 ~$*
 version-5/CHANGES.md
 version-6/CHANGES.md
+version-7/CHANGES.md
+_frames/
+design/
+review/
 *.zip
