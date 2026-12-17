@@ -67,6 +67,8 @@
 @font-face { font-family: Inter; font-weight: 700; src: url("fonts/Inter-Bold.woff") format("woff"); font-display: swap; }
 
 * { box-sizing: border-box; }
+/* No sideways rubber-band or swipe-back on touchpads: the page never scrolls sideways. */
+html, body { overscroll-behavior-x: none; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
