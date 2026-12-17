@@ -883,6 +883,15 @@
 
   W.pillars = function (el, texts) {
     var det = $('[data-pillar-detail]');
+    var heads = $$('.pillar h3', el).map(function (n) { return n.textContent; });
+    /* Same as the Timecard Statuses box: every pillar's text sits invisibly in one grid
+       cell, so the box is as tall as the longest and the Quick Check below never moves. */
+    det.innerHTML = '<div class="pd-stack">' + texts.map(function () {
+      return '<div class="pd-ghost" aria-hidden="true"><h3 style="margin:0 0 8px"></h3><p style="margin:0;max-width:none"></p></div>';
+    }).join('') + '<div class="pd-live"><p class="pd-prompt">Select a pillar above to see what it means.</p></div></div>';
+    $$('.pd-ghost', det).forEach(function (g, n) { $('h3', g).textContent = heads[n]; $('p', g).textContent = texts[n]; });
+    var live = $('.pd-live', det);
+    keepWords(det);
     function pick(k) {
       var buttons = $$('.pillar', el), current = buttons[k];
       buttons.forEach(function (p, n) {
@@ -892,10 +901,9 @@
         if (sm) sm.textContent = on ? 'Showing now' : (p.dataset.seen === '1' ? 'Viewed' : 'Click to read');
       });
       noteSeen(buttons, current);
-      var h = $$('.pillar h3', el)[k].textContent;
-      det.innerHTML = '<h3 style="margin:0 0 8px"></h3><p style="margin:0;max-width:none"></p>';
-      $('h3', det).textContent = h; $('p', det).textContent = texts[k];
-      keepWords(det);
+      live.innerHTML = '<h3 style="margin:0 0 8px"></h3><p style="margin:0;max-width:none"></p>';
+      $('h3', live).textContent = heads[k]; $('p', live).textContent = texts[k];
+      keepWords(live);
     }
     el.addEventListener('click', function (e) { var b = e.target.closest('.pillar'); if (b) pick(+b.dataset.i); });
   };
