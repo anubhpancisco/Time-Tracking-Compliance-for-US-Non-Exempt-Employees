@@ -271,12 +271,11 @@
           sec('l6-b', 'B', 'Timecard Statuses', '',
             how('pointer', 'Click', 'each stage to see what it means.') +
             '<div class="rv" data-pipe><div class="pipe" role="tablist"><button type="button" role="tab" data-i="0" aria-selected="false"><small>Stage 1</small>Not submitted</button><button type="button" role="tab" data-i="1" aria-selected="false"><small>Stage 2</small>Submitted</button><button type="button" role="tab" data-i="2" aria-selected="false"><small>Stage 3</small>Approved</button></div><div class="pipe-detail" data-pipe-detail aria-live="polite"></div></div>' +
-            walk('how-timecard-status.mp4', 'Watch: How do I know the status of my timecard?')) +
+            walk('how-timecard-status-submit.mp4', 'Watch: How do I submit timecard and know status of my timecard') +
+            links([[URL_CAL, 'U.S. Payroll Calendar', 'Submission, approval and payroll deadlines']])) +
           sec('l6-c', 'C', 'Deadlines', '',
             video('payroll', 'Watch: One payroll week') +
-            '<div class="band rv"><div class="explorer" data-explorer><h3>Explore the Week</h3>' + how('pointer', 'Click', 'any colored moment in the week to see what happens and who owns it.') + '<div class="days" data-days></div><div class="ev-detail" data-ev-detail aria-live="polite"></div><div class="legend"><span><i class="lg-emp"></i>Employee</span><span><i class="lg-lead"></i>Leader</span><span><i class="lg-caut"></i>Caution</span></div></div></div>' +
-            walk('how-submit-timecard.mp4', 'Watch: How do I submit my timecard?') +
-            links([[URL_CAL, 'U.S. Payroll Calendar', 'Submission, approval and payroll deadlines']])) +
+            '<div class="band rv"><div class="explorer" data-explorer><h3>Explore the Week</h3>' + how('pointer', 'Click', 'any colored moment in the week to see what happens and who owns it.') + '<div class="days" data-days></div><div class="ev-detail" data-ev-detail aria-live="polite"></div><div class="legend"><span><i class="lg-emp"></i>Employee</span><span><i class="lg-lead"></i>Leader</span><span><i class="lg-caut"></i>Caution</span></div></div></div>') +
           sec('l6-q', 'D', 'Quick Check', '',
             quiz('l6', 'Quick check'));
       },

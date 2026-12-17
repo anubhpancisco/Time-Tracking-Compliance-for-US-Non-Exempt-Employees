@@ -902,13 +902,20 @@
 
   W.pipe = function (el, items) {
     var det = $('[data-pipe-detail]');
+    /* Every stage's text sits invisibly in the same grid cell as the shown one, so the
+       box is always as tall as the longest stage and the video below never moves. */
+    det.innerHTML = '<div class="pd-stack">' + items.map(function (it) {
+      return '<div class="pd-ghost" aria-hidden="true"><h3 style="margin:0 0 8px">' + it.t + '</h3><p style="margin:0;max-width:none">' + it.h + '</p></div>';
+    }).join('') + '<div class="pd-live"><p class="pd-prompt">Select a stage above to see what it means.</p></div></div>';
+    var live = $('.pd-live', det);
+    keepWords(det);
     function pick(k) {
       var buttons = $$('.pipe button', el);
       buttons.forEach(function (p, n) { p.setAttribute('aria-selected', n === k ? 'true' : 'false'); });
       noteSeen(buttons, buttons[k]);
-      det.innerHTML = '<h3 style="margin:0 0 8px"></h3><p style="margin:0;max-width:none"></p>';
-      $('h3', det).textContent = items[k].t; $('p', det).innerHTML = items[k].h;
-      keepWords(det);
+      live.innerHTML = '<h3 style="margin:0 0 8px"></h3><p style="margin:0;max-width:none"></p>';
+      $('h3', live).textContent = items[k].t; $('p', live).innerHTML = items[k].h;
+      keepWords(live);
     }
     el.addEventListener('click', function (e) { var b = e.target.closest('.pipe button'); if (b) pick(+b.dataset.i); });
   };
