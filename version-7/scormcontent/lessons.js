@@ -59,7 +59,7 @@
     var v = (window.VIDEOS || {})[id];
     if (!v) return '';
     var tr = (v.transcript || []).map(function (t) { return '<p>' + t + '</p>'; }).join('');
-    var rev = id === 'lead-timecard' ? '?v=oc1' : id === 'lead-welcome' ? '?v=us1' : id === 'lead-breaks' ? '?v=sme5' : id === 'lead-payroll' ? '?v=tc1' : id === 'lead-playbook' ? '?v=sl1' : id === 'lead-rates' ? '?v=us1' : id === 'welcome' ? '?v=fed2' : id === 'who' ? '?v=us1' : id === 'rates' ? '?v=ldr2' : id === 'breaks' ? '?v=emp1' : '';
+    var rev = id === 'alerts' ? '?v=ent1' : id === 'timecard' ? '?v=ea1' : id === 'lead-timecard' ? '?v=ent1' : id === 'lead-welcome' ? '?v=us1' : id === 'lead-breaks' ? '?v=sme5' : id === 'lead-payroll' ? '?v=tc1' : id === 'lead-playbook' ? '?v=hs1' : id === 'lead-rates' ? '?v=us1' : id === 'welcome' ? '?v=fed2' : id === 'who' ? '?v=us1' : id === 'rates' ? '?v=ldr2' : id === 'breaks' ? '?v=emp1' : '';
     /* A video that carries its cues in videos.js gets them from app.js as a text
        track, with a Captions button under the player. Reading the .vtt from disk is
        blocked by browsers, so the <track> file is only the fallback for a video
@@ -160,34 +160,40 @@
   var URL_HELP = 'https://cisco.service-now.com/helpzone';
   var URL_RESTREPORT = 'https://cisco.service-now.com/helpzone?id=kb_article&sysparm_article=KB0066685';
 
+  var ico = function (cls, name) { return '<span class="ico ' + cls + '" style="margin:0;width:44px;height:44px">' + ic(name) + '</span>'; };
+  var CLASSIFICATION =
+    '<p class="rv">In the United States, the Fair Labor Standards Act (FLSA), as well as some state-specific legislation, establishes minimum wage, overtime pay, and record-keeping standards affecting employees in specific job types in the private sector and in federal, state, and local governments.</p>' +
+    '<p class="rv">Employers, including Cisco, are required to classify all U.S. jobs as either <strong>exempt</strong> from the requirements of the FLSA or <strong>non-exempt</strong> (covered by FLSA) based on a combination of wages and job responsibilities.</p>' +
+    '<div class="compare rv">' +
+    '<div><div class="hd">' + ico('c2', 'clock') + 'Non-Exempt</div><ul><li>Paid per hour</li><li>Eligible for overtime pay</li></ul></div>' +
+    '<div><div class="hd">' + ico('c1', 'calendar') + 'Exempt</div><ul><li>Paid an annual salary</li><li>Not eligible for overtime pay</li></ul></div>' +
+    '</div>';
+
   window.H = { ic: ic, how: how };
 
   window.LESSONS = [
     /* ------------------------------------------------------------------ 1 */
     {
-      title: 'Introduction & Purpose', titleLead: 'Introduction & Purpose', short: 'What & why', mins: 2, minsLead: 1, roles: ['emp', 'lead'], hero: 'stock-image-3.jpg',
-      goals: ['Explain the difference between exempt and non-exempt job classification', 'Define time tracking in one sentence', 'Know why Cisco requires it'],
-      goalsLead: ['Explain the difference between exempt and non-exempt job classification', 'See what this leader path covers', 'Know your role in reviewing your team’s timecards'],
+      title: 'Introduction & Purpose', titleLead: 'Introduction & Purpose', short: 'What & why', mins: 1, minsLead: 1, roles: ['emp', 'lead'], hero: 'stock-image-3.jpg',
+      goals: ['Define time tracking in one sentence', 'Know why Cisco requires it'],
+      goalsLead: ['See what this leader path covers', 'Know your role in reviewing your team’s timecards', 'Explain the difference between exempt and non-exempt job classification'],
       html: function (role) {
-        var ico = function (cls, name) { return '<span class="ico ' + cls + '" style="margin:0;width:44px;height:44px">' + ic(name) + '</span>'; };
-        var classification = sec('l1-class', '', 'Job Classification', 'What is Non-Exempt?',
-            '<p class="rv">In the United States, the Fair Labor Standards Act (FLSA), as well as some state-specific legislation, establishes minimum wage, overtime pay, and record-keeping standards affecting employees in specific job types in the private sector and in federal, state, and local governments.</p>' +
-            '<p class="rv">Employers, including Cisco, are required to classify all U.S. jobs as either <strong>exempt</strong> from the requirements of the FLSA or <strong>non-exempt</strong> (covered by FLSA) based on a combination of wages and job responsibilities.</p>' +
-            '<div class="compare rv">' +
-            '<div><div class="hd">' + ico('c2', 'clock') + 'Non-Exempt</div><ul><li>Paid per hour</li><li>Eligible for overtime pay</li></ul></div>' +
-            '<div><div class="hd">' + ico('c1', 'calendar') + 'Exempt</div><ul><li>Paid an annual salary</li><li>Not eligible for overtime pay</li></ul></div>' +
-            '</div>');
-        return classification + sec('l1-watch', '', 'Overview', '',
+        var watch = sec('l1-watch', '', 'Overview', '',
           video(role === 'lead' ? 'lead-welcome' : 'welcome', 'Watch: Overview'));
+        /* Employees get the classification content in lesson 2, under the Non-Exempt video. */
+        return role === 'lead'
+          ? watch + sec('l1-class', '', 'Job Classification', 'What is Non-Exempt?', CLASSIFICATION)
+          : watch;
       }
     },
     /* ------------------------------------------------------------------ 2 */
     {
-      title: 'Who Needs to Track Time?', short: 'Who tracks time', mins: 3, roles: ['emp', 'lead'], hero: 'stock-image-1.jpg',
-      goals: ['Know who must track time and why', 'Find your exempt or non-exempt status in Workday'],
+      title: 'Who Needs to Track Time?', short: 'Who tracks time', mins: 4, roles: ['emp', 'lead'], hero: 'stock-image-1.jpg',
+      goals: ['Know who must track time and why', 'Explain the difference between exempt and non-exempt job classification', 'Find your exempt or non-exempt status in Workday'],
       html: function () {
         /* Topic 1 of the grouped lesson "Time Tracking: Who, Where, and Why?": no jump pills (mockup v4). */
-        return sec('l2-who', 'A', 'Non-Exempt', '', video('who', 'Watch: Non-Exempt')) +
+        return sec('l2-who', 'A', 'Non-Exempt', '', video('who', 'Watch: Non-Exempt') +
+            '<div class="sub-topic" id="l2-class"><div class="sec-label rv">Job Classification</div><h2 class="rv">What is Non-Exempt?</h2>' + CLASSIFICATION + '</div>') +
           sec('l2-check', 'B', 'See It in Workday', '',
             frame('how-to-check-if-you-are-non-exempt.png', 'Workday: Job › Position › FLSA Exemption Status')) +
           sec('l2-q', 'C', 'Quick Check', '',
@@ -266,7 +272,7 @@
             '<div><span class="ico c1">' + ic('clock') + '</span><b>Report all hours on the day you work them</b></div>' +
             '<div><span class="ico c2">' + ic('coffee') + '</span><b>Take all earned rest and meal breaks</b></div>' +
             '<div><span class="ico c3">' + ic('check-circle') + '</span><b>Get people leader pre-approval before overtime</b></div>' +
-            '<div><span class="ico c4">' + ic('plane') + '</span><b>Record every absence in Workday</b></div>' +
+            '<div><span class="ico c4">' + ic('plane') + '</span><b>Enter every absence in Workday</b></div>' +
             '<div><span class="ico c5">' + ic('calendar') + '</span><b>Submit your timecard by the deadline</b></div></div>') +
           sec('l6-b', 'B', 'Timecard Statuses', '',
             how('pointer', 'Click', 'each stage to see what it means.') +
@@ -366,7 +372,7 @@
           '<div class="sheet-wrap"><p>Timecard actions and deadlines for the bi-weekly cycle.</p>' +
           '<table class="sheet"><thead><tr><th>Task</th><th>When</th><th>Action</th></tr></thead><tbody>' +
           row('Daily', 'Daily timecard review', 'Check pre-populated time for the day in Workday and update it if needed.') +
-          row('In advance', 'Advance time off booking', 'Submit planned time off in the Absence Calendar to prevent overlaps.') +
+          row('In advance', 'Advance time off entry', 'Submit planned time off in the Absence Calendar to prevent overlaps.') +
           row('Thursday 8:00 PM PT', 'Thursday auto-submission', 'Automated submission occurs. Avoid a manual submit from 8:00 to 9:00 PM PT.') +
           row('Thursday 9:00 PM PT', 'Timecards available', 'Timecards with overtime or on-call become available for leader review.') +
           row('Sunday 2:30 PM PT', 'Sunday re-submission', 'Final deadline for employees to edit Friday or weekend hours.') +
@@ -441,7 +447,7 @@
       goals: ['Edit your timecard and record time off and on-call'],
       html: function () {
         return sec('l5-d', '', 'On-Call', '',
-            '<p class="rv">Cisco’s on-call program is designed to support critical business operations outside of standard working hours, and employees must be made eligible in Workday to participate, with all on-call hours worked and standby hours tracked directly in Workday for accurate compensation. You manage on-call eligibility in Workday. Once an employee is eligible, they record on-call time in the on-call sections of the timecard.</p>' +
+            '<p class="rv">Cisco’s on-call program is designed to support critical business operations outside of standard working hours, and employees must be made eligible in Workday to participate, with all on-call hours worked and standby hours tracked directly in Workday for accurate compensation. People leaders manage on-call eligibility in Workday. Once an employee is eligible, they record on-call time in the on-call sections of the timecard.</p>' +
             walks('l5-oncall', [
               { file: 'how-oncall-eligible.mp4', title: 'Video 01: How do I identify if I am on-call eligible?' },
               { file: 'how-record-oncall.mp4', title: 'Video 02: How do I record on-call?' }

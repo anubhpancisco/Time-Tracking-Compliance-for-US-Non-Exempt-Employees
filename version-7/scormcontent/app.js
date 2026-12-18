@@ -244,8 +244,7 @@
     if (cur < 0 || !onPath(cur) || holdsGate(cur) || isDone(cur)) return [];
     var m = memOf(cur), out = [];
     var vids = videoHosts().filter(function (el, n) { return !m.vids[n]; });
-    if (vids.length === 1) out.push('watch \u201c' + videoName(vids[0]) + '\u201d');
-    else if (vids.length) out.push('watch ' + plural(vids.length, 'video', 'videos'));
+    if (vids.length) out.push('watch ' + joinAnd(vids.map(function (el) { return '\u201c' + videoName(el) + '\u201d'; })));
     var quizzes = quizHosts().filter(function (el) { return !m.quiz[el.dataset.quiz]; });
     if (quizzes.length) out.push(quizzes.length === 1 ? 'answer the Quick Check' : 'answer ' + quizzes.length + ' Quick Checks');
     var left = { tab: 0, pillar: 0, stage: 0 };
